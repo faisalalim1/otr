@@ -1,0 +1,4 @@
+# Shell scripts and Dockerfiles must keep Unix line endings to run on Linux hosts.
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf

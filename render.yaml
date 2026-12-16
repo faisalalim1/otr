@@ -1,0 +1,40 @@
+# Render Blueprint: one free web service (site + API + worker) and one free Postgres.
+# In Render: New > Blueprint > pick this repository. Secrets are typed into the
+# Render dashboard when asked; they are never stored in this file.
+services:
+  - type: web
+    name: otr-orders-returns
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: otr-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SIMULATOR_WEBHOOK_SECRET
+        generateValue: true
+      - key: PAYMENT_PROVIDER
+        value: razorpay
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: COURIER_PROVIDER
+        value: simulator
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+
+databases:
+  - name: otr-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "18"
+    databaseName: otr
+    user: otr

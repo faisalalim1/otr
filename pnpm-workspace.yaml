@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain protection (see review doc §15)
+# Only install versions that have been public for at least 3 days.
+minimumReleaseAge: 4320
+# Dependencies may not run install scripts unless listed here.
+strictDepBuilds: true
+allowBuilds: {}

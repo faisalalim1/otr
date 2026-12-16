@@ -1,0 +1,22 @@
+{
+  "name": "otr-mvp",
+  "private": true,
+  "description": "Order Tracking & Returns MVP",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "preinstall": "node scripts/only-pnpm.mjs",
+    "build": "pnpm -r build",
+    "dev:api": "pnpm --filter @otr/api dev",
+    "dev:worker": "pnpm --filter @otr/api dev:worker",
+    "dev:web": "pnpm --filter @otr/web dev",
+    "db:migrate": "pnpm --filter @otr/api db:migrate",
+    "db:seed": "pnpm --filter @otr/api db:seed",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "check:lockfiles": "node scripts/check-lockfiles.mjs",
+    "check:integrations": "pnpm --filter @otr/api check:integrations"
+  }
+}

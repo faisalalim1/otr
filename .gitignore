@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/
+coverage/
+*.log
+package-lock.json
+yarn.lock
+apps/web/e2e-screens/
+apps/web/test-results/
+apps/web/playwright-report/
